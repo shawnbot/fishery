@@ -50,10 +50,10 @@ export class Factory<T, I = any, C = T, P = DeepPartial<T>> {
     return this.builder(params, options).build();
   }
 
-  buildList(number: number, params?: P, options: BuildOptions<T, I> = {}): T[] {
+  buildList(count: number, params?: P, options: BuildOptions<T, I> = {}): T[] {
     let list: T[] = [];
-    for (let i = 0; i < number; i++) {
-      list.push(this.build(params, options));
+    for (let i = 0; i < count; i++) {
+      list.push(this.build(params, { ...options, sequence: i }));
     }
 
     return list;
